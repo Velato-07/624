@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自我介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #f5f0eb 0%, #e8e0d8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 520px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+            text-align: center;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(108, 92, 231, 0.3);
+        }
+
+        .flip-text {
+            display: inline-block;
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d2d2d;
+            perspective: 800px;
+        }
+
+        .flip-text span {
+            display: inline-block;
+            animation: flipIn 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            opacity: 0;
+        }
+
+        .flip-text span:nth-child(1) { animation-delay: 0s; }
+        .flip-text span:nth-child(2) { animation-delay: 0.08s; }
+        .flip-text span:nth-child(3) { animation-delay: 0.16s; }
+        .flip-text span:nth-child(4) { animation-delay: 0.24s; }
+        .flip-text span:nth-child(5) { animation-delay: 0.32s; }
+        .flip-text span:nth-child(6) { animation-delay: 0.40s; }
+        .flip-text span:nth-child(7) { animation-delay: 0.48s; }
+        .flip-text span:nth-child(8) { animation-delay: 0.56s; }
+        .flip-text span:nth-child(9) { animation-delay: 0.64s; }
+        .flip-text span:nth-child(10) { animation-delay: 0.72s; }
+
+        @keyframes flipIn {
+            0% {
+                transform: rotateY(90deg) scale(0.8);
+                opacity: 0;
+            }
+            100% {
+                transform: rotateY(0deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .typewriter {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #6c5ce7;
+            animation: typing 3.5s steps(30) 1.5s forwards,
+                       cursorFade 0.5s ease 5s forwards;
+            width: 0;
+            font-size: 16px;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes cursorFade {
+            0% { border-color: #6c5ce7; }
+            100% { border-color: transparent; }
+        }
+
+        .divider {
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+            margin: 18px auto 20px;
+            border-radius: 4px;
+        }
+
+        .bio {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            text-align: center;
+            padding: 0 4px;
+        }
+
+        .bio p {
+            margin-bottom: 10px;
+        }
+
+        .bio .highlight {
+            color: #6c5ce7;
+            font-weight: 600;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 16px 0 20px;
+        }
+
+        .tag {
+            background: #f0edf7;
+            color: #6c5ce7;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .gif-section {
+            margin: 20px 0 24px;
+        }
+
+        .gif-section h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .gif-wrapper {
+            border-radius: 14px;
+            overflow: hidden;
+            background: #1a1a2e;
+            line-height: 0;
+        }
+
+        .gif-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .gif-caption {
+            font-size: 13px;
+            color: #aaa;
+            margin-top: 8px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 6px;
+        }
+
+        .btn {
+            background: #6c5ce7;
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #5a4bd1;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #6c5ce7;
+            border: 2px solid #6c5ce7;
+        }
+
+        .btn-secondary:hover {
+            background: #6c5ce7;
+            color: #fff;
+        }
+
+        .footer {
+            margin-top: 24px;
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 28px 20px;
+            }
+            .avatar {
+                width: 90px;
+                height: 90px;
+                font-size: 36px;
+            }
+            .flip-text {
+                font-size: 22px;
+            }
+            .typewriter {
+                font-size: 14px;
+            }
+            .btn {
+                padding: 10px 22px;
+                font-size: 14px;
+            }
+            .tags {
+                gap: 4px;
+            }
+            .tag {
+                font-size: 11px;
+                padding: 4px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="avatar">🎹</div>
+
+    <h1>
+        <span class="flip-text">
+            <span>噜</span>
+            <span>你</span>
+            <span>个</span>
+            <span>噜</span>
+        </span>
+    </h1>
+
+    <p class="subtitle" style="margin-top: 10px; min-height: 28px;">
+        <span class="typewriter">🎵 音乐 × 代码 · 正在创造</span>
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="bio">
+        <p>🎹 大家好！我是 <span class="highlight">噜你个噜</span>，一个会弹钢琴的软件技术学生。</p>
+        <p>🤖 正在做一个「<span class="highlight">钢琴旋律 → 弦乐伴奏</span>」的 AI 工具。</p>
+        <p>💡 想把音乐和代码结合起来，做点真正有用的东西。</p>
+    </div>
+
+    <div class="tags">
+        <span class="tag">🎻 弦乐</span>
+        <span class="tag">🎹 钢琴</span>
+        <span class="tag">🤖 AI 音乐</span>
+        <span class="tag">🧑‍💻 软件技术</span>
+        <span class="tag">📚 教学</span>
+    </div>
+
+    <div class="gif-section">
+        <h3>🎬 我的作品演示</h3>
+        <div class="gif-wrapper">
+            <img src="img/demo2.gif" alt="自我介绍演示">
+        </div>
+        <p class="gif-caption">👆 自我介绍 演示</p>
+    </div>
+
+    <div class="footer">
+        2026 · 还在学习中 🚀
+    </div>
+</div>
+
+</body>
+</html>
